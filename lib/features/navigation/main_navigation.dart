@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:lootloop_app/features/home/screens/explore_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/core/theme/app_colors.dart';
 import 'package:lootloop_app/features/home/screens/home_screen.dart';
 import 'package:lootloop_app/shared/widgets/lootloop_bottom_nav.dart';
@@ -15,7 +16,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
   final List<Widget> screens = const [
     HomeScreen(),
-    Center(child: Text('Explore Screen')),
+    ExploreScreen(),
     Center(child: Text('Auctions Screen')),
     Center(child: Text('Profile Screen')),
   ];

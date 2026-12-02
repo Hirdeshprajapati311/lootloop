@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/core/theme/app_colors.dart';
 import 'package:lootloop_app/models/trending_drop_item.dart';
 import 'package:lootloop_app/shared/widgets/section_header.dart';

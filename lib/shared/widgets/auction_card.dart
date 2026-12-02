@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/models/auction_item.dart';
 import '../../../../core/theme/app_colors.dart';
 
@@ -7,7 +7,7 @@ class AuctionCard extends StatelessWidget {
 
   const AuctionCard({super.key, required this.item});
 
-  String formatIndianCurrency(int amount) {
+  static String formatIndianCurrency(int amount) {
     String number = amount.toString();
 
     if (number.length <= 3) return number;

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/features/home/widgets/buyer_protection_banner.dart';
 import 'package:lootloop_app/features/home/widgets/limitedtime_auction.dart';
 import 'package:lootloop_app/features/home/widgets/trending_drops.dart';
