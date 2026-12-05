@@ -1,3 +1,4 @@
+import 'package:lootloop_app/models/auction_product.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/features/home/widgets/buyer_protection_banner.dart';
 import 'package:lootloop_app/features/home/widgets/limitedtime_auction.dart';
@@ -22,7 +23,7 @@ class HomeScreen extends StatelessWidget {
             SizedBox(height: 14),
             CategorySelector(),
             SizedBox(height: 14),
-            FeaturedAuction(),
+            FeaturedAuction(item: featuredAuction),
             SizedBox(height: 16),
             LimitedtimeAuction(),
             SizedBox(height: 16),

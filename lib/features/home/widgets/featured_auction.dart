@@ -1,8 +1,13 @@
+import 'package:lootloop_app/features/product_details/screen/auction_detail_page.dart';
+import 'package:lootloop_app/models/auction_product.dart';
+import 'package:lootloop_app/shared/widgets/slide_right_route.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_colors.dart';
 
 class FeaturedAuction extends StatelessWidget {
-  const FeaturedAuction({super.key});
+  final AuctionProduct item;
+
+  const FeaturedAuction({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +35,7 @@ class FeaturedAuction extends StatelessWidget {
 
                   const SizedBox(height: 16),
 
-                  _buildAuctionFooter(),
+                  _buildAuctionFooter(context),
                 ],
               ),
             ),
@@ -51,7 +56,7 @@ class FeaturedAuction extends StatelessWidget {
           ClipRRect(
             borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
             child: Image.asset(
-              'assets/images/ps5.png',
+              item.images[0],
               width: double.infinity,
               height: 190,
               fit: BoxFit.cover,
@@ -99,12 +104,12 @@ class FeaturedAuction extends StatelessWidget {
         color: Colors.black87,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: const Row(
+      child: Row(
         children: [
           Icon(Icons.timer_outlined, size: 13, color: Colors.white),
           SizedBox(width: 5),
           Text(
-            '04:32',
+            item.remainingTime,
             style: TextStyle(
               color: Colors.white,
               fontSize: 11,
@@ -117,11 +122,11 @@ class FeaturedAuction extends StatelessWidget {
   }
 
   Widget _buildProductInfo() {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Sony PlayStation 5',
+          item.title,
           style: TextStyle(
             color: AppColors.textPrimary,
             fontSize: 18,
@@ -130,18 +135,18 @@ class FeaturedAuction extends StatelessWidget {
         ),
         SizedBox(height: 6),
         Text(
-          'Seller: GameZone • 4.9 ★',
+          'Seller: ${item.seller}',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
         ),
       ],
     );
   }
 
-  Widget _buildAuctionFooter() {
+  Widget _buildAuctionFooter(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Column(
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
@@ -154,7 +159,7 @@ class FeaturedAuction extends StatelessWidget {
             ),
             SizedBox(height: 4),
             Text(
-              '₹32,500',
+              '₹${item.currentBid}',
               style: TextStyle(
                 color: AppColors.primaryOrange,
                 fontSize: 21,
@@ -165,7 +170,11 @@ class FeaturedAuction extends StatelessWidget {
         ),
 
         ElevatedButton(
-          onPressed: () {},
+          onPressed: () {
+            Navigator.of(
+              context,
+            ).push(SlideRightRoute(page: AuctionDetailPage(item: item)));
+          },
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primaryOrange,
             foregroundColor: Colors.black,

@@ -1,4 +1,8 @@
+import 'package:lootloop_app/features/create_listing/screen/create_listing_screen.dart';
 import 'package:lootloop_app/features/home/screens/explore_screen.dart';
+import 'package:lootloop_app/features/home/screens/live_auction_screen.dart';
+import 'package:lootloop_app/features/home/screens/profile_setting_screen.dart';
+import 'package:lootloop_app/shared/widgets/slide_right_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/core/theme/app_colors.dart';
 import 'package:lootloop_app/features/home/screens/home_screen.dart';
@@ -17,8 +21,8 @@ class _MainNavigationState extends State<MainNavigation> {
   final List<Widget> screens = const [
     HomeScreen(),
     ExploreScreen(),
-    Center(child: Text('Auctions Screen')),
-    Center(child: Text('Profile Screen')),
+    LiveAuctionScreen(),
+    ProfileSettingScreen(),
   ];
 
   @override
@@ -39,7 +43,9 @@ class _MainNavigationState extends State<MainNavigation> {
 
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          debugPrint('Create Drop');
+          Navigator.of(
+            context,
+          ).push(SlideRightRoute(page: CreateListingScreen()));
         },
         backgroundColor: Colors.transparent,
         elevation: 8,

@@ -6,11 +6,13 @@ class Badges extends StatelessWidget {
   final ValueChanged<String>? action;
   final IconData? icon;
   final Color badgeColor;
+  final Color? iconColor;
   const Badges({
     super.key,
     required this.name,
     this.action,
     this.icon,
+    this.iconColor,
     this.badgeColor = AppColors.primaryOrange,
   });
 
@@ -22,7 +24,14 @@ class Badges extends StatelessWidget {
         name,
         style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
       ),
-      avatar: icon != null ? Icon(icon, size: 12, color: Colors.red) : null,
+      avatar:
+          icon != null
+              ? Icon(
+                icon,
+                size: 12,
+                color: iconColor ?? AppColors.primaryOrange,
+              )
+              : null,
 
       backgroundColor: badgeColor.withValues(alpha: 0.2),
       side: BorderSide(color: badgeColor.withValues(alpha: 0.1)),

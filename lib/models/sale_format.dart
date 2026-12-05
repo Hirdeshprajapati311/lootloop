@@ -1,0 +1,1 @@
+enum SaleFormat { liveAuction, fixedPrice }
