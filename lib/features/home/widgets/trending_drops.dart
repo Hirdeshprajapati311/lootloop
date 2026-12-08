@@ -1,3 +1,5 @@
+import 'package:lootloop_app/features/checkout_and_payments/screens/checkout_screen.dart';
+import 'package:lootloop_app/shared/widgets/slide_right_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/core/theme/app_colors.dart';
 import 'package:lootloop_app/models/trending_drop_item.dart';
@@ -36,7 +38,14 @@ class TrendingDrops extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = trendingDrops[index];
 
-            return TrendingDropCard(item: item);
+            return TrendingDropCard(
+              item: item,
+              onGetDrop: () {
+                Navigator.of(
+                  context,
+                ).push(SlideRightRoute(page: CheckoutScreen()));
+              },
+            );
           },
         ),
       ],

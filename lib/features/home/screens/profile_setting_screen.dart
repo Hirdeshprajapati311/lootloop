@@ -1,3 +1,4 @@
+import 'package:lootloop_app/features/my_collection/screen/my_collection_screen.dart';
 import 'package:lootloop_app/features/profile/widget/escrow_vault_card.dart';
 import 'package:lootloop_app/features/profile/widget/marketplace_activities.dart';
 import 'package:lootloop_app/features/profile/widget/preferences_settings_section.dart';
@@ -5,6 +6,7 @@ import 'package:lootloop_app/features/profile/widget/profile_card.dart';
 import 'package:lootloop_app/features/profile/widget/profile_footer.dart';
 import 'package:lootloop_app/features/profile/widget/profile_info_grid.dart';
 import 'package:lootloop_app/features/profile/widget/trust_verification_section.dart';
+import 'package:lootloop_app/shared/widgets/slide_right_route.dart';
 import 'package:material_ui/material_ui.dart';
 import '../widgets/home_header.dart';
 import '../../../models/user.dart';
@@ -47,7 +49,9 @@ class ProfileSettingScreen extends StatelessWidget {
 
             MarketplaceActivities(
               onListingsTap: () {
-                debugPrint("Open Listings");
+                Navigator.of(
+                  context,
+                ).push(SlideRightRoute(page: MyCollectionScreen()));
               },
               onBidsTap: () {
                 debugPrint("Open Live Bids");

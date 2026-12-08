@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:lootloop_app/core/theme/app_theme.dart';
 import 'package:lootloop_app/features/navigation/main_navigation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {

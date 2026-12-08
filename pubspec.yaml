@@ -38,6 +38,7 @@ dependencies:
   material_ui: any
   image_picker: ^1.2.4
   video_player: ^2.14.1
+  flutter_riverpod: ^3.5.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
