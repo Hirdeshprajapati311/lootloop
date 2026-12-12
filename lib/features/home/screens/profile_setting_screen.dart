@@ -1,3 +1,5 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lootloop_app/features/collection/providers/access_provider.dart';
 import 'package:lootloop_app/features/my_collection/screen/my_collection_screen.dart';
 import 'package:lootloop_app/features/profile/widget/escrow_vault_card.dart';
 import 'package:lootloop_app/features/profile/widget/marketplace_activities.dart';
@@ -11,11 +13,11 @@ import 'package:material_ui/material_ui.dart';
 import '../widgets/home_header.dart';
 import '../../../models/user.dart';
 
-class ProfileSettingScreen extends StatelessWidget {
+class ProfileSettingScreen extends ConsumerWidget {
   const ProfileSettingScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 22, vertical: 4),
@@ -49,12 +51,18 @@ class ProfileSettingScreen extends StatelessWidget {
 
             MarketplaceActivities(
               onListingsTap: () {
+                ref
+                    .read(accessProvider.notifier)
+                    .selectCategory("Active Listings");
                 Navigator.of(
                   context,
                 ).push(SlideRightRoute(page: MyCollectionScreen()));
               },
               onBidsTap: () {
-                debugPrint("Open Live Bids");
+                ref.read(accessProvider.notifier).selectCategory("Live Bids");
+                Navigator.of(
+                  context,
+                ).push(SlideRightRoute(page: MyCollectionScreen()));
               },
               onOrdersTap: () {
                 debugPrint("Open Orders");

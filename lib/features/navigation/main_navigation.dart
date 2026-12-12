@@ -18,12 +18,28 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int selectedIndex = 0;
 
-  final List<Widget> screens = const [
+  final GlobalKey<NavigatorState> _profileNavigatorKey =
+      GlobalKey<NavigatorState>();
+
+  late final List<Widget> screens = [
     HomeScreen(),
     ExploreScreen(),
     LiveAuctionScreen(),
-    ProfileSettingScreen(),
+    Navigator(
+      key: _profileNavigatorKey,
+      onGenerateRoute: (settings) {
+        return SlideRightRoute(page: const ProfileSettingScreen());
+      },
+    ),
   ];
+
+  void _onNavigationSelected(int index) {
+    _profileNavigatorKey.currentState?.popUntil((route) => route.isFirst);
+
+    setState(() {
+      selectedIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,11 +48,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
       bottomNavigationBar: LootloopBottomNav(
         selectedIndex: selectedIndex,
-        onItemSelected: (index) {
-          setState(() {
-            selectedIndex = index;
-          });
-        },
+        onItemSelected: _onNavigationSelected,
       ),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,

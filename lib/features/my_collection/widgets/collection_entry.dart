@@ -59,7 +59,7 @@ final List<CollectionEntry> collectionDummyData = [
     product: const ProductSummary(
       id: 'P005',
       name: 'Sony WH-1000XM5',
-      image: 'assets/explore/images/sony_headphones.png',
+      image: 'assets/explore/images/sony_headphone.png',
       productInfo: 'Sony • Wireless Audio',
       condition: 'Brand New',
     ),
@@ -75,7 +75,7 @@ final List<CollectionEntry> collectionDummyData = [
     product: const ProductSummary(
       id: 'P006',
       name: 'PS5 5th Anniversary Edition',
-      image: 'assets/explore/images/ps5.png',
+      image: 'assets/images/ps5.png',
       productInfo: 'Sony • Gaming Console',
       condition: 'Brand New',
     ),
@@ -87,7 +87,7 @@ final List<CollectionEntry> collectionDummyData = [
     product: const ProductSummary(
       id: 'P007',
       name: 'Vintage Camera Collection',
-      image: 'assets/explore/images/vintage_camera.png',
+      image: 'assets/explore/images/fujifilm.png',
       productInfo: 'Collectibles • Vintage',
       condition: 'Good',
     ),

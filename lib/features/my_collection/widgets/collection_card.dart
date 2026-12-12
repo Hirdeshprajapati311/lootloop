@@ -18,13 +18,13 @@ class CollectionCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Product information
-          _buildProduct(),
+          // Dynamic information
+          _buildDetails(),
 
           const SizedBox(height: 12),
 
-          // Dynamic information
-          _buildDetails(),
+          // Product information
+          _buildProduct(),
 
           const SizedBox(height: 12),
 
